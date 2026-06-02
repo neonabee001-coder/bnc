@@ -316,10 +316,15 @@ def render_dashboard(engine: QuantumEngine):
                                tooltip="오늘 00:00 KST와 마지막 초기화 시각 중 더 늦은 시점부터 발생한 실현 손익입니다.")
 
     with m4:
-        raw_bot_used_margin = len(positions) * CFG.MARGIN_USDT
+        if getattr(CFG, "USE_AUTO_COMPOUND", False):
+            compound_pct = float(getattr(CFG, "AUTO_COMPOUND_PCT", 18.0))
+            margin_per_pos = dash['total_balance'] * (compound_pct / 100.0)
+        else:
+            margin_per_pos = CFG.MARGIN_USDT
+        raw_bot_used_margin = len(positions) * margin_per_pos
         bot_used_margin = max(0.0, raw_bot_used_margin - float(_st.get("baseline_used_margin_usdt", 0.0) or 0.0))
         render_terminal_metric("사용 중 증거금", f"${bot_used_margin:,.2f}",
-                               tooltip="초기화 시점의 사용 중 증거금을 기준값으로 잡고, 이후 증가분만 표시합니다.")
+                               tooltip="현재 봇이 보유 중인 포지션들에 할당된 증거금 총액입니다.<br><br>(현재 포지션 수 × 1회 진입 증거금(복리/고정))")
     with m5:
         bot_free_margin = max(0.0, dash['total_balance'] - bot_used_margin)
         render_terminal_metric("가용 증거금", f"${bot_free_margin:,.2f}",
