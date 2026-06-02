@@ -2,6 +2,7 @@
 
 | 버전 | 일시 | 내용 | 비고 |
 | :--- | :--- | :--- | :--- |
+| v1.4.14 | 2026-06-03 00:18:00 | [Revert/Core] ATR 기반 동적 손절 로직 캡(Hard Stop) 추가 패치 롤백 (사용자 취소 요청) | Revert |
 | v1.4.13 | 2026-06-02 23:59:00 | [Bugfix/Core] ATR 기반 동적 손절(Dynamic SL/TP) 로직에 사용자 지정 최대 손실 제한(Hard Stop) 캡(cap) 추가 | Bugfix |
 | v1.4.12 | 2026-06-02 10:10:02 | [Bugfix/Core/UI] Binance 봇 기준으로 거래소 클라이언트, API 환경변수, 사이드바/대시보드 문구를 Binance로 복구 | Bugfix |
 | v1.4.11 | 2026-06-02 09:37:45 | [Bugfix/Core] `core.exchange.MexcClient` 임포트 복구 확인 및 Streamlit 앱 기동 시 ImportError 방지 | Bugfix |

@@ -332,8 +332,7 @@ class AutoTrader:
                 if getattr(self.cfg, "USE_DYNAMIC_SLTP", False) and sig.atr > 0 and sig.close > 0:
                     atr_pct = sig.atr / sig.close
                     # [v3.0.0] 동적 손익절 최소 하한선 가드 장치 도입 (SL 최소 0.3%, TP 최소 0.5%)
-                    max_sl_pct = getattr(self.cfg, "STOP_LOSS_PCT", 0.01)
-                    dynamic_sl_pct = min(max_sl_pct, max(0.003, atr_pct * getattr(self.cfg, "ATR_SL_MULT", 1.5)))
+                    dynamic_sl_pct = max(0.003, atr_pct * getattr(self.cfg, "ATR_SL_MULT", 1.5))
                     dynamic_tp_pct = max(0.005, atr_pct * getattr(self.cfg, "ATR_TP_MULT", 2.0))
                     logger.info(f"[DYNAMIC SL/TP] {sig.symbol} ATR={sig.atr:.4f} ({atr_pct*100:.2f}%) -> SL={dynamic_sl_pct*100:.2f}%, TP={dynamic_tp_pct*100:.2f}%")
                 else:
