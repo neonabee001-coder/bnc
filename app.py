@@ -852,6 +852,16 @@ with st.sidebar:
             success, msg = connect_api(ak, sk, pw)
             if success:
                 st.success(msg)
+                try:
+                    from dotenv import set_key
+                    env_path = ".env"
+                    if not os.path.exists(env_path):
+                        open(env_path, "w").close()
+                    if api_key: set_key(env_path, "BINANCE_API_KEY", api_key)
+                    if secret_key: set_key(env_path, "BINANCE_SECRET_KEY", secret_key)
+                    if passphrase: set_key(env_path, "BINANCE_PASSPHRASE", passphrase)
+                except Exception as e:
+                    st.warning(f"키 저장 실패: {e}")
             else:
                 st.error(msg)
 
