@@ -439,6 +439,7 @@ class BinanceClient:
             sl_price = float(self.exchange.price_to_precision(symbol, sl_price))
             tp_price = float(self.exchange.price_to_precision(symbol, tp_price))
 
+            sl_success = False
             try:
                 await self.exchange.create_order(
                     symbol=symbol, 
@@ -447,9 +448,11 @@ class BinanceClient:
                     amount=float(amount_float), 
                     params={"stopPrice": sl_price, "reduceOnly": True}
                 )
+                sl_success = True
             except Exception as sle:
                 logger.error(f"Stop Loss 설정 실패 ({symbol}): {sle}")
 
+            tp_success = False
             try:
                 await self.exchange.create_order(
                     symbol=symbol, 
@@ -458,8 +461,15 @@ class BinanceClient:
                     amount=float(amount_float), 
                     params={"stopPrice": tp_price, "reduceOnly": True}
                 )
+                tp_success = True
             except Exception as tpe:
                 logger.error(f"Take Profit 설정 실패 ({symbol}): {tpe}")
+
+            if not sl_success or not tp_success:
+                logger.error(f"보호주문(SL/TP) 설정 실패로 인한 포지션 롤백(강제청산) 실행: {symbol}")
+                await asyncio.sleep(1.0)
+                await self.close_position(symbol, side=pos_side)
+                return None
 
             result = {
                 "order_id": order.get("id"),
