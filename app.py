@@ -767,6 +767,32 @@ def connect_api(api_key, secret_key, passphrase=""):
             engine.sync_trades_to_csv()
         except Exception:
             pass
+            
+        try:
+            import os
+            env_path = ".env"
+            env_vars = {}
+            if os.path.exists(env_path):
+                with open(env_path, "r", encoding="utf-8") as f:
+                    for line in f:
+                        line = line.strip()
+                        if line and not line.startswith("#") and "=" in line:
+                            k, v = line.split("=", 1)
+                            env_vars[k.strip()] = v.strip()
+            
+            env_vars["BINANCE_API_KEY"] = api_key
+            env_vars["BINANCE_SECRET_KEY"] = secret_key
+            if passphrase:
+                env_vars["BINANCE_PASSPHRASE"] = passphrase
+                
+            with open(env_path, "w", encoding="utf-8") as f:
+                for k, v in env_vars.items():
+                    if "MEXC_" in k:
+                        continue
+                    f.write(f"{k}={v}\n")
+        except Exception:
+            pass
+
         return True, msg
     else:
         st.session_state.api_error_msg = msg
