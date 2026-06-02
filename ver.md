@@ -1,5 +1,18 @@
 # 🚀 AI QUANTUM - Version History
 
+## v1.4.16
+Date: 2026-06-03
+
+### 변경 내용
+* 손절 거래 내역 누락 버그 픽스 (PnL Reconciler NameError 해결)
+* 실시간 청산 감지 시 거래 이력 조회 리미트 상향 (5 -> 20)
+
+### 수정 파일
+* core/engine.py
+
+### 비고
+* 8401_okx 동일 버그 패치 반영
+
 ## v1.4.15
 Date: 2026-06-03
 

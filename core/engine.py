@@ -550,7 +550,7 @@ class QuantumEngine:
                         self.trader.save_active_positions()
                     pnl = 0.0
                     try:
-                        recent_trades = await self._maybe_await(self.client.get_trade_history(symbol=sym, limit=5))
+                        recent_trades = await self._maybe_await(self.client.get_trade_history(symbol=sym, limit=20))
                         exit_trade = next((t for t in reversed(recent_trades) if t.get("category") == "청산"), None)
                         if exit_trade:
                             pnl = exit_trade.get("pnl", 0.0)
@@ -798,12 +798,6 @@ class QuantumEngine:
             lots[key] = lots.get(key, 0.0) + amount
         else:
             lots[key] = max(0.0, lots.get(key, 0.0) - amount)
-
-
-
-        if new_count:
-            logger.info(f"로컬 CSV에 {new_count}개의 새로운 거래 내역을 추가 동기화했습니다.")
-        return removed + new_count
 
     async def _is_flow_bad_async(self, p: Dict) -> bool:
         symbol = p["symbol"]
