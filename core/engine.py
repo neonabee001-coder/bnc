@@ -548,47 +548,39 @@ class QuantumEngine:
                         if hasattr(self.trader, 'position_exit_profiles'):
                             self.trader.position_exit_profiles[sym] = exit_profile
                         self.trader.save_active_positions()
+                    
                     pnl = 0.0
+                    pnl_pct_val = 0.0
+                    exit_trade = None
                     try:
+                        await asyncio.sleep(1.5)
                         recent_trades = await self._maybe_await(self.client.get_trade_history(symbol=sym, limit=20))
-                        exit_trade = next((t for t in reversed(recent_trades) if t.get("category") == "청산"), None)
-                        if exit_trade:
-                            pnl = exit_trade.get("pnl", 0.0)
+                        exit_trades = [t for t in recent_trades if t.get("category") == "청산"]
+                        
+                        try:
+                            local_trades = load_local_trade_history()
+                        except Exception as le:
+                            logger.error(f"로컬 거래 내역 로드 실패: {le}")
+                            local_trades = []
                             
-                            # 로컬 거래 내역에서 진입가와 레버리지를 탐색하여 정확한 margin_est 산출
-                            entry_price = None
-                            leverage = self.cfg.LEVERAGE
-                            try:
-                                local_trades = load_local_trade_history()
+                        is_ts = "✅" if sym in self._ts_triggered else ""
+                        exit_type = self._infer_exit_type(sym, bool(is_ts), local_trades)
+                        
+                        total_pnl = 0.0
+                        
+                        for et in exit_trades:
+                            if not self._is_trade_logged(et):
+                                cur_pnl = et.get("pnl", 0.0)
+                                total_pnl += cur_pnl
+                                exit_trade = et
+                                
+                                entry_price = None
+                                leverage = self.cfg.LEVERAGE
                                 for local in reversed(local_trades):
                                     if local["symbol"] == sym and local["category"] in ("진입", "*진입"):
                                         leverage = local.get("leverage") or leverage
                                         entry_price = local.get("price")
                                         break
-                            except Exception as le:
-                                logger.error(f"로컬 거래 내역 로드 실패: {le}")
-
-                            amount = float(exit_trade.get("amount", 0))
-                            cost = float(exit_trade.get("cost", 0) or 0)
-                            
-                            if entry_price and float(entry_price) > 0 and leverage and cost > 0 and amount > 0:
-                                exit_price = float(exit_trade.get("price", 0) or 0)
-                                contract_size = 1.0
-                                if self.client._markets and sym in self.client._markets:
-                                    contract_size = float(self.client._markets[sym].get('contractSize', 1.0))
-                                elif exit_price > 0:
-                                    contract_size = cost / (exit_price * amount)
-                                
-                                margin_est = (float(entry_price) * amount * contract_size) / float(leverage)
-                            else:
-                                margin_est = cost / float(leverage) if leverage else 0
-                            
-                            # Preserve precision to reduce 0.0% clustering on tiny but non-zero closes.
-                            pnl_pct_val = (pnl / margin_est) * 100 if margin_est > 0 else 0.0
-
-                            is_ts = "✅" if sym in self._ts_triggered else ""
-                            exit_type = self._infer_exit_type(sym, bool(is_ts), local_trades)
-                            if sym in self._ts_triggered:
                                 self._ts_triggered.discard(sym)
 
                             if not self._is_trade_logged(exit_trade):
