@@ -1,0 +1,10 @@
+streamlit
+pandas
+numpy
+plotly
+python-dotenv
+ccxt
+pytest
+pytest-asyncio
+circuitbreaker
+httpx

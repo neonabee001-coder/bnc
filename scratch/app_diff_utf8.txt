@@ -1,0 +1,461 @@
+diff --git a/app.py b/app.py
+index 71ffc62..807189b 100644
+--- a/app.py
++++ b/app.py
+@@ -55,94 +55,8 @@ st.set_page_config(
+ 
+ # ── 보안 로그인 기능 ───────────────────────────────────
+ def check_password():
+-    """Returns True if the user entered the correct password."""
+-    password_env = os.getenv("DASHBOARD_PASSWORD", "COco@@5454")
+-    
+-    if "password_correct" not in st.session_state:
+-        st.session_state["password_correct"] = False
+-
+-    if st.session_state["password_correct"]:
+-        return True
+-
+-    # 로그인 화면 CSS 및 레이아웃
+-    st.markdown(
+-        """
+-        <style>
+-        .login-wrapper {
+-            display: flex;
+-            justify-content: center;
+-            align-items: center;
+-            height: 70vh;
+-        }
+-        .login-container {
+-            width: 450px;
+-            padding: 40px;
+-            background: rgba(13, 17, 33, 0.65) !important;
+-            backdrop-filter: blur(20px) !important;
+-            -webkit-backdrop-filter: blur(20px) !important;
+-            border: 1px solid rgba(0, 224, 255, 0.2) !important;
+-            border-radius: 10px !important;
+-            box-shadow: 0 8px 32px 0 rgba(0, 224, 255, 0.15) !important;
+-            text-align: center;
+-        }
+-        .login-title {
+-            font-family: 'Pretendard', 'Inter', sans-serif !important;
+-            font-size: 24px !important;
+-            font-weight: 800 !important;
+-            margin-bottom: 24px !important;
+-            letter-spacing: -0.5px !important;
+-        }
+-        [data-testid="stForm"] {
+-            border: none !important;
+-            padding: 0 !important;
+-            background: transparent !important;
+-        }
+-        @keyframes aurora-flow {
+-            0% { background-position: 0% 50%; }
+-            50% { background-position: 100% 50%; }
+-            100% { background-position: 0% 50%; }
+-        }
+-        .rainbow-text {
+-            font-family: 'Pretendard', 'Inter', sans-serif !important;
+-            background: linear-gradient(135deg, #00f0ff, #8b5cf6, #ec4899, #00f0ff);
+-            background-size: 300% 300%;
+-            -webkit-background-clip: text !important;
+-            -webkit-text-fill-color: transparent !important;
+-            background-clip: text !important;
+-            color: transparent !important;
+-            font-weight: 900 !important;
+-            animation: aurora-flow 6s ease infinite;
+-            text-shadow: 0 0 20px rgba(0, 224, 255, 0.1);
+-        }
+-        </style>
+-        """,
+-        unsafe_allow_html=True
+-    )
+-
+-    col1, col2, col3 = st.columns([1, 2, 1])
+-    with col2:
+-        st.markdown('<div class="login-wrapper">', unsafe_allow_html=True)
+-        st.markdown('<div class="login-container">', unsafe_allow_html=True)
+-        st.markdown('<div class="login-title"><span class="rainbow-text">⚡ AI QUANTUM</span><br><span style="font-size: 14px; color: #718096; font-family: \'JetBrains Mono\';">SECURITY TERMINAL</span></div>', unsafe_allow_html=True)
+-        
+-        with st.form("login_form"):
+-            pwd_input = st.text_input("Enter Dashboard Password", type="password", label_visibility="collapsed", placeholder="비밀번호를 입력하세요")
+-            st.markdown('<div style="margin-top: 15px;"></div>', unsafe_allow_html=True)
+-            login_btn = st.form_submit_button("Unlock Terminal", use_container_width=True)
+-            if login_btn:
+-                if pwd_input == password_env:
+-                    st.session_state["password_correct"] = True
+-                    try:
+-                        st.rerun()
+-                    except AttributeError:
+-                        st.experimental_rerun()
+-                else:
+-                    st.error("❌ 비밀번호가 일치하지 않습니다.")
+-        
+-        st.markdown('</div>', unsafe_allow_html=True)
+-        st.markdown('</div>', unsafe_allow_html=True)
+-        
+-    return False
++    """비밀번호 삭제 (로그인 우회)"""
++    return True
+ 
+ if not check_password():
+     st.stop()
+@@ -171,16 +85,16 @@ st.markdown(
+         --glass-border: rgba(255, 255, 255, 0.06);
+     }
+ 
+-    html, body, [data-testid="stAppViewContainer"] {
++    html, body, [data-testid="stAppViewContainer"], [data-testid="stApp"], .main {
+         background-color: var(--terminal-bg) !important;
+         background-image: 
+             /* 중앙에 밝고 외곽으로 갈수록 어두워지는 딥블루 방사형 그래디언트 */
+             radial-gradient(circle at 50% 50%, rgba(35, 60, 105, 0.8) 0%, rgba(10, 15, 30, 0.95) 55%, rgba(3, 4, 8, 1) 100%),
+-            /* 흐릿한 격자무늬 (가로세로 약 1cm 크기: 38px) 유지 */
+-            linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+-            linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+-        background-size: 100% 100%, 38px 38px, 38px 38px;
+-        background-attachment: fixed;
++            /* 흐릿한 격자무늬 (가로세로 약 1cm 크기: 38px) 유지 - 2배 밝게 보정 */
++            linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
++            linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px) !important;
++        background-size: 100% 100%, 38px 38px, 38px 38px !important;
++        background-attachment: fixed !important;
+         color: var(--terminal-text) !important;
+         font-family: 'Pretendard', 'Inter', sans-serif !important;
+     }
+@@ -1386,121 +1300,18 @@ with tabs[0]:
+                                   </div>
+                                   <div style="font-family:'JetBrains Mono'; font-size:0.85rem; color:#e2e8f0; display:flex; flex-wrap:wrap; gap:12px;">
+                                     <span style="background:rgba(255,255,255,0.08); padding:2px 6px; border-radius:4px; font-weight:600;">{side_badge}</span>
+-                                    <span>진입가: <b>${p['entry_price']:,.4f}</b></span>
+-                                    <span>현재가: <b>${p['mark_price']:,.4f}</b></span>
+-                                    <span>레버리지: <b>{p['leverage']}x</b></span>
+-                                    <span>평가금: <b>${p['amount_usdt']:,.2f}</b></span>
+-                                  </div>
+-                                </div>
+-                                """,
+-                                unsafe_allow_html=True,
+-                            )
+-                        with pc2:
+-                            # 경과 시간 계산 및 스타일 결정
+-                            duration_str = "[00시간 00분]"
+-                            duration_style = "font-family:'JetBrains Mono'; font-size:0.98rem; color:#cccccc; text-align:center; margin-bottom:0px;"
+-                            
+-                            if p.get("timestamp"):
+-                                import datetime as dt_mod
+-                                entry_dt = dt_mod.datetime.fromtimestamp(p["timestamp"] / 1000, tz=dt_mod.timezone.utc)
+-                                diff = dt_mod.datetime.now(dt_mod.timezone.utc) - entry_dt
+-                                hrs, rem = divmod(int(diff.total_seconds()), 3600)
+-                                mins = rem // 60
+-                                duration_str = f"[{hrs:02d}시간 {mins:02d}분]"
+-                                
+-                                if hrs >= 3:
+-                                    duration_style = "font-family:'JetBrains Mono'; font-size:0.98rem; color:white; background:#ff3b30; text-align:center; margin-bottom:0px; font-weight:700;"
+-                                
+-                            st.markdown(
+-                                f'<div style="{duration_style}">{duration_str}</div>',
+-                                unsafe_allow_html=True
+-                            )
+-                            st.markdown('<div class="small-btn-marker"></div>', unsafe_allow_html=True)
+-                            if st.button("즉시청산", key=f"close_{p['symbol']}", use_container_width=True):
+-                                # [v1.2.52] 버튼 클릭 즉시 세션 캐시에 추가하여 화면에서 지움
+-                                st.session_state.closing_symbols.add(p['symbol'])
+-                                with st.spinner(f"⏳ {p['symbol']} 청산 중..."):
+-                                    try:
+-                                        ok = engine.close_position(p["symbol"], p["side"])
+-                                    except Exception as ce:
+-                                        logger.error(f"[UI] {p['symbol']} 즉시청산 예외: {ce}")
+-                                        ok = False
+-                                if ok:
+-                                    if engine.trader:
+-                                        engine.trader.trigger_symbol_cooldown(p['symbol'], 60)
+-                                    st.toast(f"✅ {p['symbol']} 청산 완료")
+-                                    time.sleep(0.5)
+-                                    st.rerun()
+-                                else:
+-                                    # 실패 시에는 다시 목록에서 제거 (보여줘야 하므로)
+-                                    st.session_state.closing_symbols.discard(p['symbol'])
+-                                    st.error(f"❌ {p['symbol']} 청산 실패 (시스템 로그 확인)")
+-
+-
+-        with col_log:
+-            st.markdown(
+-                '<p style="font-family:\'IBM Plex Mono\',monospace;font-size:0.9rem;color:#cccccc;letter-spacing:0.1em;">SYSTEM LOG</p>',
+-                unsafe_allow_html=True,
+-            )
+-            engine: QuantumEngine = st.session_state.engine
+-            logs = engine.get_scanner_logs(30) if engine.scanner else ["[SYS] 엔진 미연결"]
+-            
+-            if logs:
+-                # 최신 로그(마지막 요소)에 특수 스타일 적용
+-                latest_line = f'<div class="log-latest" style="margin-bottom:4px;">{logs[-1]}</div>'
+-                other_lines = "".join([f'<div style="margin-bottom:4px; border-bottom:1px solid #1a1a1a;">{log}</div>' for log in reversed(logs[:-1])])
+-                log_html = f"{latest_line}{other_lines}"
+-            else:
+-                log_html = "로그 없음"
+-
+-            st.markdown(
+-                f'<div class="log-box">{log_html}</div>',
+-                unsafe_allow_html=True,
+-            )
+-
+-        st.markdown("---")
+-
+-        # ── 고밀도 터미널 메트릭 바 (Image 1 Style) ──────────
+-        _st = stats_store.load_stats()
+-        
+-        # 데이터 계산
+-        total_pnl = _st.get("total_pnl_usdt", 0.0)
+-        daily_pnl = engine.trader.daily_pnl_usdt if (engine and getattr(engine, 'trader', None)) else _st.get("daily_pnl_usdt", 0.0)
+-        
+-        # [v1.2.37] 수익률 계산 기준 업데이트 (stats.json 로드)
+-        seed_money = _st.get("seed_money", 50.0) # 기준 자산 (동적 로드)
+-        total_pnl_pct = ((dash['total_balance'] / seed_money) - 1) * 100 if seed_money > 0 else 0.0
+-        # 24시간 변동률도 시드 대비 비율로 표시
+-        daily_pnl_pct = (daily_pnl / seed_money) * 100 if seed_money > 0 else 0.0
+-        
+-        # [v1.2.40] 일 평균 수익률 계산 보정 (최소 1일 기준 - 뻥튀기 방지)
+-        perf_start_str = _st.get("perf_start_time", "2026-05-27 22:06:00")
+-        try:
+-            perf_start_dt = datetime.strptime(perf_start_str, "%Y-%m-%d %H:%M:%S")
+-        except Exception:
+-            perf_start_dt = datetime(2026, 5, 27, 22, 6, 0)
+-            
+-        now_kst = datetime.utcnow() + timedelta(hours=9)
+-        elapsed_seconds = (now_kst - perf_start_dt).total_seconds()
+-        # 경과 일수 계산 (보수적 접근: 최소 1.0일로 나누어 첫날 과장 방지)
+-        elapsed_days = max(elapsed_seconds / 86400.0, 1.0)
+-        daily_avg_roi = total_pnl_pct / elapsed_days
+-        
+-        # [v1.2.44] 매매 이력 기반 실시간 승률 계산 (분할 체결 통합 로직)
++                                    # [v1.2.44] 매매 이력 기반 실시간 승률 계산 (분할 체결 통합 로직)
+         all_trades = load_local_trade_history()
+         
+         # 성과 측정 시작 시각(perf_start_dt) 이후의 '청산' 거래만 필터링
+         today_exits = []
+         for t in all_trades:
+-            if t.get('category') == '청산':
++            cat = str(t.get('category', ''))
++            if '청산' in cat:
+                 t_time = t.get('timestamp')
+-                if isinstance(t_time, datetime):
+-                    t_time_naive = t_time.replace(tzinfo=None)
+-                    if t_time_naive >= perf_start_dt:
+-                        today_exits.append(t)
+-                else:
++                if t_time:
+                     try:
+-                        t_dt = pd.to_datetime(t_time).replace(tzinfo=None)
++                        t_dt = pd.to_datetime(t_time).tz_localize(None)
+                         if t_dt >= perf_start_dt:
+                             today_exits.append(t)
+                     except Exception:
+@@ -1534,6 +1345,114 @@ with tabs[0]:
+         total_arrow = "↑" if total_pnl_pct >= 0 else "↓"
+         avg_arrow = "↑" if daily_avg_roi >= 0 else "↓"
+         win_arrow = "↑" if win_rate > 50.0 else "↓"
++        
++        st.markdown(
++            f"""
++            <div class="metric-bar-container">
++                <!-- 누적 수익률 -->
++                <div class="terminal-metric-item">
++                    <div class="terminal-metric-label">
++                        누적 수익률
++                        <span class="terminal-tooltip">
++                            ℹ
++                            <span class="tooltip-text">
++                                [계산식] ((현재 총 잔고 / 초기화 잔고) - 1) * 100<br><br>
++                                버튼 클릭 시점의 거래소 총 잔고({seed_money:,.2f} USDT)를 새로운 원금으로 삼아 현재 실시간 수익률을 표기합니다.
++                            </span>
++                        </span>
++                    </div>
++                    <div class="terminal-metric-value" style="color:{total_color};">{total_pnl_pct:+.2f}%</div>
++                    <div class="terminal-metric-sub" style="color:#ffffff;">
++                        <span>{daily_arrow}</span> {abs(daily_pnl_pct):.2f}% (24h)
++                    </div>
++                </div>
++                <!-- 일 평균 수익률 -->
++                <div class="terminal-metric-item">
++                    <div class="terminal-metric-label">
++                        일 평균 수익률
++                        <span class="terminal-tooltip">
++                            ℹ
++                            <span class="tooltip-text">
++                                [계산식] 누적 수익률 / 경과 일수<br><br>
++                                초기화 시점부터 현재까지 경과한 시간(일)으로 누적 수익률을 나눕니다. 첫날 수익률의 뻥튀기를 막기 위해 최소 1.0일로 보정되어 계산됩니다.
++                            </span>
++                        </span>
++                    </div>
++                    <div class="terminal-metric-value" style="color:{avg_color};">{daily_avg_roi:+.2f}%</div>
++                    <div class="terminal-metric-sub" style="color:#cccccc;">
++                        {avg_arrow} {perf_start_dt.strftime("%Y.%m.%d %H:%M")} ~
++                    </div>
++                </div>
++                <!-- 누적 승률 -->
++                <div class="terminal-metric-item">
++                    <div class="terminal-metric-label">
++                        누적 승률
++                        <span class="terminal-tooltip">
++                            ℹ
++                            <span class="tooltip-text">
++                                [계산식] (수익 종료 건수 / 전체 종료 건수) * 100<br><br>
++                                초기화 시점 이후에 청산(종료)된 포지션들만 집계합니다. 분할 체결 건들은 동일 주문번호(ID)로 하나로 묶어 최종 PnL이 양수면 W, 음수면 L로 카운트합니다.
++                            </span>
++                        </span>
++                    </div>
++                    <div class="terminal-metric-value" style="color:{win_color};">{win_rate:.1f}%</div>
++                    <div class="terminal-metric-sub" style="color:#cccccc;">
++                        <span style="font-size:0.7rem;">{win_arrow}</span> {wins}W / {losses}L
++                    </div>
++                </div>
++                <!-- 금일 주문 -->
++                <div class="terminal-metric-item">
++                    <div class="terminal-metric-label">
++                        금일 주문
++                        <span class="terminal-tooltip">
++                            ℹ
++                            <span class="tooltip-text">
++                                [계산식] 초기화 시점부터 24시간 동안 발생한 승(W) + 패(L) 합산 건수<br><br>
++                                에러나 진입 유실이 아닌, 정상적으로 진입 후 청산까지 한 사이클이 완전히 종료된 실제 매매 건수만을 엄격하게 카운트하여 표기합니다.
++                            </span>
++                        </span>
++                    </div>
++                    <div class="terminal-metric-value">{orders_today}건</div>
++                    <div class="terminal-metric-sub" style="color:#ffffff;">
++                        <span style="font-size:0.7rem;">↑</span> 24h
++                    </div>
++                </div>
++            </div>
++            """,
++            unsafe_allow_html=True,
++        )f_start_dt:
++                            today_exits.append(t)
++                    except Exception:
++                        pass
++        
++        # 주문 번호(order_id)별로 그룹화하여 분할 체결 건을 1건으로 통합
++        order_results = {}
++        for t in today_exits:
++            oid = t.get('order_id')
++            if oid:
++                if oid not in order_results:
++                    order_results[oid] = 0.0
++                order_results[oid] += float(t.get('pnl', 0))
++        
++        # 통합된 주문별 손익 결과로 승/패 카운트
++        wins = len([pnl for pnl in order_results.values() if pnl > 0])
++        losses = len([pnl for pnl in order_results.values() if pnl < 0])
++        total_exits = wins + losses
++        win_rate = (wins / total_exits * 100) if total_exits > 0 else 0.0
++        
++        # [v1.2.46] 금일 주문 건수를 오늘 완료된 청산(Exit) 거래 수로 한정하여 지표 통일
++        orders_today = total_exits
++        
++        # 수익률 색상 결정 (수익: 빨강, 손실: 파랑)
++        total_color = "#ef4444" if total_pnl_pct >= 0 else "#3b82f6"
++        daily_color = "#ef4444" if daily_pnl >= 0 else "#3b82f6"
++        avg_color = "#ef4444" if daily_avg_roi >= 0 else "#3b82f6"
++        win_color = "#ef4444" if win_rate > 50.0 else "#3b82f6"
++        
++        daily_arrow = "↑" if daily_pnl >= 0 else "↓"
++        total_arrow = "↑" if total_pnl_pct >= 0 else "↓"
++        avg_arrow = "↑" if daily_avg_roi >= 0 else "↓"
++        win_arrow = "↑" if win_rate > 50.0 else "↓"
+ 
+ 
+         
+@@ -1767,6 +1686,57 @@ with tabs[0]:
+             
+             st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': False})
+ 
++            # ── 시간대별 일 평균 수익률 막대그래프 추가 ──
++            st.markdown("---")
++            st.markdown('<p style="font-family:\'IBM Plex Mono\',monospace;font-size:0.9rem;color:#cccccc;letter-spacing:0.1em;margin-top:15px;">📊 PERFORMANCE BY HOUR (시간대별 평균 수익률)</p>', unsafe_allow_html=True)
++            
++            try:
++                # 시간대(0~23) 필드 생성
++                df_hourly = df_chart.copy()
++                df_hourly["hour"] = df_hourly.index.hour
++                
++                # 시간대별 평균 pnl_usdt 계산 후 수익률(%)로 변환
++                df_hourly_grouped = df_hourly.groupby("hour")["pnl_usdt"].mean().reset_index()
++                df_hourly_grouped["avg_return_pct"] = (df_hourly_grouped["pnl_usdt"] / chart_seed_money) * 100
++                
++                # 0~23시 전체 시간대 강제 매핑 (데이터가 없는 시간대는 0.0)
++                all_hours = pd.DataFrame({"hour": range(24)})
++                df_hourly_complete = pd.merge(all_hours, df_hourly_grouped, on="hour", how="left").fillna(0.0)
++                
++                # 수익(양수): 빨간색(#ef4444), 손실(음수): 파란색(#3b82f6)
++                bar_colors = ["#ef4444" if val >= 0 else "#3b82f6" for val in df_hourly_complete["avg_return_pct"]]
++                
++                fig_bar = go.Figure(data=[go.Bar(
++                    x=df_hourly_complete["hour"],
++                    y=df_hourly_complete["avg_return_pct"],
++                    marker_color=bar_colors,
++                    hovertemplate="%{x:02d}시 (KST) 평균: %{y:.3f}%<extra></extra>"
++                )])
++                
++                fig_bar.update_layout(
++                    plot_bgcolor="rgba(0,0,0,0)",
++                    paper_bgcolor="rgba(0,0,0,0)",
++                    margin=dict(l=0, r=0, t=20, b=0),
++                    height=280,
++                    xaxis=dict(
++                        showgrid=True, 
++                        gridcolor="rgba(255,255,255,0.05)", 
++                        tickmode="array",
++                        tickvals=list(range(24)),
++                        ticktext=[f"{h:02d}h" for h in range(24)],
++                        title=None
++                    ),
++                    yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", tickformat=".3f", ticksuffix="%"),
++                    font=dict(family="JetBrains Mono", size=11, color="#cccccc"),
++                    hoverlabel=dict(font_size=15, font_family="JetBrains Mono")
++                )
++                
++                fig_bar.add_hline(y=0, line_color="rgba(255,255,255,0.2)", line_width=1)
++                
++                st.plotly_chart(fig_bar, use_container_width=True, config={'displayModeBar': False})
++            except Exception as chart_err:
++                st.error(f"시간대별 평균 수익률 차트 렌더링 실패: {chart_err}")
++
+ 
+ # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ # TAB 2: 스캐너
+@@ -2178,6 +2148,36 @@ with tabs[4]:
+         time.sleep(0.5)
+         st.rerun()
+ 
++    if st.button("🔄  전체 설정 초기 기본값으로 리셋", use_container_width=True,
++                 help="⚠️ 주의: 현재 변경된 모든 설정(레버리지, 손절/익절, 트레일링 등)을 앱 최초 실행 시 하드코딩된 기본값으로 되돌립니다. API Key는 유지됩니다. 되돌릴 수 없으니 신중하게!"):
++        # CFG 전역 인스턴스를 기본값으로 리셋 및 settings.json 저장
++        CFG.reset_to_defaults()
++
++        # 백그라운드 엔진 및 서브모듈 전체 동기화
++        _engine = st.session_state.get("engine")
++        if _engine:
++            for k, v in CFG.__dict__.items():
++                if not callable(v) and not k.startswith('_'):
++                    setattr(_engine.cfg, k, v)
++            if _engine.trader:
++                _engine.trader.allow_long = CFG.ALLOW_LONG
++                _engine.trader.allow_short = CFG.ALLOW_SHORT
++                for k, v in CFG.__dict__.items():
++                    if not callable(v) and not k.startswith('_'):
++                        setattr(_engine.trader.cfg, k, v)
++            if _engine.scanner:
++                for k, v in CFG.__dict__.items():
++                    if not callable(v) and not k.startswith('_'):
++                        setattr(_engine.scanner.cfg, k, v)
++                if _engine.scanner.strategy:
++                    for k, v in CFG.__dict__.items():
++                        if not callable(v) and not k.startswith('_'):
++                            setattr(_engine.scanner.strategy.cfg, k, v)
++
++        st.toast("🔄 모든 설정이 초기 기본값으로 리셋되었습니다. 페이지가 새로고침됩니다.")
++        time.sleep(0.8)
++        st.rerun()
++
+ 
+ # TAB 6 was removed
+ 

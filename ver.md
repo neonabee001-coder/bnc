@@ -1,0 +1,15 @@
+# 🚀 AI QUANTUM - Version History
+
+| 버전 | 일시 | 내용 | 비고 |
+| :--- | :--- | :--- | :--- |
+| v1.4.13 | 2026-06-02 23:59:00 | [Bugfix/Core] ATR 기반 동적 손절(Dynamic SL/TP) 로직에 사용자 지정 최대 손실 제한(Hard Stop) 캡(cap) 추가 | Bugfix |
+| v1.4.12 | 2026-06-02 10:10:02 | [Bugfix/Core/UI] Binance 봇 기준으로 거래소 클라이언트, API 환경변수, 사이드바/대시보드 문구를 Binance로 복구 | Bugfix |
+| v1.4.11 | 2026-06-02 09:37:45 | [Bugfix/Core] `core.exchange.MexcClient` 임포트 복구 확인 및 Streamlit 앱 기동 시 ImportError 방지 | Bugfix |
+| v1.0.7 | 2026-06-02 07:47:00 | [Bugfix/Trade] CCXT 진입 수량 절사로 인한 복리 증거금 과소 책정 수정 및 Dashboard 격리 마진(isolatedWallet) 실제 할당분 표시 | Core/Trade |
+| v1.0.6 | 2026-06-02 07:18:00 | [Bugfix/Core] MEXC 트리거(Plan) 주문 취소 로직(유령 주문 방지) 및 트레일링 스탑 Fail-safe(rearm_position_protection) 구현. 주문 가격/수량 정밀도 안전성 강화 | Bugfix |
+| v1.0.5 | 2026-06-02 07:11:00 | [Bugfix/UI] MEXC API 연동 시 유효하지 않은 키 사용으로 인한 연결 실패 사유(API Key Info Invalid 등)가 대시보드에 명확히 표시되도록 수정 및 기존 입력 키 복구 | Bugfix |
+| v1.0.4 | 2026-06-02 00:03:00 | [UI/UX] 대시보드의 'BNC v1.0.3' 및 'Binance 연결' 텍스트를 'MEXC'로 일괄 수정 | UI/UX |
+| v1.0.3 | 2026-06-02 00:01:00 | [Bugfix/Core] 앱 진입점(app.py) 및 테스트 파일들에 남아있던 BinanceClient/MockBinanceClient 의존성 임포트를 MexcClient로 완전 교체 | Bugfix |
+| v1.0.2 | 2026-06-01 23:58:00 | [Config/Env] 기존 바이낸스(더미) API 키 및 혼선 유발 설정 제거 | Config/Env |
+| v1.0.1 | 2026-06-01 23:56:00 | [Config/Env] 코드베이스 내 바이낸스 API 환경변수 이름(BINANCE_API_KEY 등)을 MEXC_API_KEY로 일괄 업데이트 | Config/Env |
+| v1.0.0 | 2026-06-01 23:54:00 | [Release] 자동매매봇 거래소 연동 API MEXC 전면 교체 (기존 전략 유지) | Release |
