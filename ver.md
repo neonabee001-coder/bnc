@@ -1,5 +1,19 @@
 # Version History
 
+## v1.4.21
+Date: 2026-06-03
+
+### 변경 내용
+* 이전 분할 청산 로직 패치 적용 시 발생한 들여쓰기 오류(IndentationError) 수정
+
+### 수정 파일
+* core/engine.py
+
+### 비고
+* 문법 검사(Syntax Check) 통과
+
+# Version History
+
 ## v1.4.20
 Date: 2026-06-03
 

@@ -626,8 +626,8 @@ class QuantumEngine:
                         pnl = total_pnl
                         exit_trade = latest_exit_trade
                         pnl_pct_val = latest_pnl_pct_val
-                            if self.trader and hasattr(self.trader, "position_exit_profiles"):
-                                self.trader.position_exit_profiles.pop(sym, None)
+                        if self.trader and hasattr(self.trader, "position_exit_profiles"):
+                            self.trader.position_exit_profiles.pop(sym, None)
                     except Exception as e:
                         logger.error(f"청산 CSV 기록 실패: {e}")
 
