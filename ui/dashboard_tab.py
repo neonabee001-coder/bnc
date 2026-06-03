@@ -134,14 +134,41 @@ def _build_position_chart_pop(engine: QuantumEngine, p: dict) -> str:
     line_color = "#ef4444" if change_pct >= 0 else "#3b82f6"
     fill_color = "rgba(239,68,68,0.14)" if change_pct >= 0 else "rgba(59,130,246,0.14)"
     entry_price = float(p.get("entry_price") or 0.0)
+    entry_ts = p.get("timestamp")
+    
+    entry_x = None
+    if entry_ts:
+        try:
+            ts_series = df.index[-len(closes):]
+            if len(ts_series) == len(closes):
+                ms_timestamps = [ts.timestamp() * 1000 for ts in ts_series]
+                if ms_timestamps:
+                    start_ts, end_ts = ms_timestamps[0], ms_timestamps[-1]
+                    if entry_ts < start_ts:
+                        entry_x = pad
+                    elif entry_ts > end_ts:
+                        entry_x = width - pad
+                    else:
+                        span_ts = end_ts - start_ts
+                        if span_ts > 0:
+                            entry_x = pad + ((entry_ts - start_ts) / span_ts) * (width - pad * 2)
+                        else:
+                            entry_x = pad
+        except Exception:
+            pass
+
     entry_line = ""
     if entry_price > 0 and min_p <= entry_price <= max_p:
         entry_y = height - pad - ((entry_price - min_p) / span) * (height - pad * 2)
-        entry_line = (
+        entry_line += (
             f"<line x1='{pad}' y1='{entry_y:.1f}' x2='{width - pad}' y2='{entry_y:.1f}' "
-            "stroke='rgba(255,204,0,0.8)' stroke-width='1.2' stroke-dasharray='4 4'/>"
-            f"<text x='{width - pad - 42}' y='{entry_y - 4:.1f}' fill='#ffcc00' "
-            "font-size='9' font-family='JetBrains Mono'>ENTRY</text>"
+            "stroke='rgba(255,204,0,0.4)' stroke-width='1.2' stroke-dasharray='4 4'/>"
+        )
+    if entry_x is not None:
+        entry_line += (
+            f"<line x1='{entry_x:.1f}' y1='{pad}' x2='{entry_x:.1f}' y2='{height - pad}' "
+            "stroke='rgba(239,68,68,0.8)' stroke-width='1.2' stroke-dasharray='4 4'/>"
+            f"<polygon points='{entry_x - 5:.1f},{pad} {entry_x + 5:.1f},{pad} {entry_x:.1f},{pad + 6}' fill='rgba(239,68,68,1)'/>"
         )
 
     area_points = f"{pad},{height - pad} " + " ".join(points) + f" {width - pad},{height - pad}"
