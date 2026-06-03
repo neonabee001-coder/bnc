@@ -566,60 +566,83 @@ class QuantumEngine:
                         is_ts = "✅" if sym in self._ts_triggered else ""
                         exit_type = self._infer_exit_type(sym, bool(is_ts), local_trades)
                         
-                        # Use the most recent exit_trade for telegram alert and pnl accumulation
-                        latest_exit_trade = None
+                        unlogged_exits = [t for t in exit_trades if not self._is_trade_logged(t)]
+                        if not unlogged_exits:
+                            continue
+                            
+                        # Group exit trades by order_id to merge partial fills
+                        grouped_exits = {}
+                        for t in unlogged_exits:
+                            oid = t.get("order_id") or "unknown"
+                            if oid not in grouped_exits:
+                                grouped_exits[oid] = []
+                            grouped_exits[oid].append(t)
+                        
                         total_pnl = 0.0
+                        latest_exit_trade = None
                         latest_pnl_pct_val = 0.0
                         
-                        for exit_trade in exit_trades:
-                            if not self._is_trade_logged(exit_trade):
-                                pnl = exit_trade.get("pnl", 0.0)
-                                total_pnl += pnl
-                                latest_exit_trade = exit_trade
+                        for oid, trades_group in grouped_exits.items():
+                            grp_amount = 0.0
+                            grp_cost = 0.0
+                            grp_pnl = 0.0
+                            weighted_price_num = 0.0
+                            
+                            for t in trades_group:
+                                amt = float(t.get("amount", 0))
+                                prc = float(t.get("price", 0))
+                                grp_amount += amt
+                                grp_cost += float(t.get("cost", 0) or 0)
+                                grp_pnl += float(t.get("pnl", 0))
+                                weighted_price_num += (amt * prc)
                                 
-                                # 로컬 거래 내역에서 진입가와 레버리지를 탐색하여 정확한 margin_est 산출
-                                entry_price = None
-                                leverage = self.cfg.LEVERAGE
-                                for local in reversed(local_trades):
-                                    if local["symbol"] == sym and local["category"] in ("진입", "*진입"):
-                                        leverage = local.get("leverage") or leverage
-                                        entry_price = local.get("price")
-                                        break
+                            grp_price = weighted_price_num / grp_amount if grp_amount > 0 else 0.0
+                            last_t = trades_group[-1]
+                            
+                            # 로컬 거래 내역에서 진입가와 레버리지를 탐색하여 정확한 margin_est 산출
+                            entry_price = None
+                            leverage = self.cfg.LEVERAGE
+                            for local in reversed(local_trades):
+                                if local["symbol"] == sym and local["category"] in ("진입", "*진입"):
+                                    leverage = local.get("leverage") or leverage
+                                    entry_price = local.get("price")
+                                    break
+                            
+                            if entry_price and float(entry_price) > 0 and leverage and grp_cost > 0 and grp_amount > 0:
+                                contract_size = 1.0
+                                if self.client._markets and sym in self.client._markets:
+                                    contract_size = float(self.client._markets[sym].get('contractSize', 1.0))
+                                elif grp_price > 0:
+                                    contract_size = grp_cost / (grp_price * grp_amount)
                                 
-                                amount_trade = float(exit_trade.get("amount", 0))
-                                cost_trade = float(exit_trade.get("cost", 0) or 0)
-                                
-                                if entry_price and float(entry_price) > 0 and leverage and cost_trade > 0 and amount_trade > 0:
-                                    exit_price = float(exit_trade.get("price", 0) or 0)
-                                    contract_size = 1.0
-                                    if self.client._markets and sym in self.client._markets:
-                                        contract_size = float(self.client._markets[sym].get('contractSize', 1.0))
-                                    elif exit_price > 0:
-                                        contract_size = cost_trade / (exit_price * amount_trade)
-                                    
-                                    margin_est = (float(entry_price) * amount_trade * contract_size) / float(leverage)
-                                else:
-                                    margin_est = cost_trade / float(leverage) if leverage else 0
-                                
-                                pnl_pct_val = (pnl / margin_est) * 100 if margin_est > 0 else 0.0
-                                latest_pnl_pct_val = pnl_pct_val
+                                margin_est = (float(entry_price) * grp_amount * contract_size) / float(leverage)
+                            else:
+                                margin_est = grp_cost / float(leverage) if leverage else 0
+                            
+                            grp_pnl_pct = (grp_pnl / margin_est) * 100 if margin_est > 0 else 0.0
+                            
+                            total_pnl += grp_pnl
+                            latest_exit_trade = last_t
+                            latest_pnl_pct_val = grp_pnl_pct
+                            
+                            combined_tids = "|".join([str(t.get("trade_id") or t.get("id") or "") for t in trades_group])
 
-                                csv_log({
-                                    "timestamp": exit_trade.get("timestamp", datetime.now(timezone(timedelta(hours=9)))),
-                                    "symbol": sym,
-                                    "type": "청산",
-                                    "side": exit_trade.get("side", ""),
-                                    "price": exit_trade.get("price", 0.0),
-                                    "amount": amount_trade,
-                                    "pnl_usdt": pnl,
-                                    "pnl_pct": pnl_pct_val,
-                                    "exit_type": exit_type,
-                                    "is_ts": is_ts,
-                                    "leverage": leverage,
-                                    "order_id": exit_trade.get("order_id", ""),
-                                    "trade_id": exit_trade.get("id", ""),
-                                })
-                                
+                            csv_log({
+                                "timestamp": last_t.get("timestamp", datetime.now(timezone(timedelta(hours=9)))),
+                                "symbol": sym,
+                                "type": "청산",
+                                "side": last_t.get("side", ""),
+                                "price": round(grp_price, 6),
+                                "amount": grp_amount,
+                                "pnl_usdt": grp_pnl,
+                                "pnl_pct": grp_pnl_pct,
+                                "exit_type": exit_type,
+                                "is_ts": is_ts,
+                                "leverage": leverage,
+                                "order_id": oid,
+                                "trade_id": combined_tids,
+                            })
+                            
                         if sym in self._ts_triggered:
                             self._ts_triggered.discard(sym)
                             

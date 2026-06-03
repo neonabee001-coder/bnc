@@ -1,17 +1,13 @@
 {
   "today_date": "2026-06-03",
   "orders_today": 0,
-  "daily_pnl_usdt": -3.2378,
-  "total_pnl_usdt": -3.2378,
+  "daily_pnl_usdt": 0.0,
+  "total_pnl_usdt": 0.0,
   "total_trades": 0,
-  "total_wins": 1,
-  "total_losses": 7,
+  "total_wins": 0,
+  "total_losses": 0,
   "seed_money": 30.0722,
-  "perf_start_time": "2026-06-03 02:39:21",
+  "perf_start_time": "2026-06-03 03:32:38",
   "baseline_unrealized_pnl_usdt": 0.0,
-  "baseline_used_margin_usdt": 0.0,
-  "global_cooldown_until": "2026-06-03T02:40:17.063640",
-  "symbol_cooldown_until": {
-    "ASTER/USDT:USDT": "2026-06-03T02:40:34.492660"
-  }
+  "baseline_used_margin_usdt": 0.0
 }

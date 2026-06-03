@@ -14,7 +14,7 @@
     "USE_RSI_FILTER": true,
     "USE_VOL_FILTER": true,
     "VOL_MA_PERIOD": 20,
-    "VOL_SURGE_MULT": 1.5,
+    "VOL_SURGE_MULT": 1.25,
     "SHORT_VOL_SURGE_MULT": 0.8,
     "USE_ADX_FILTER": true,
     "ADX_PERIOD": 14,

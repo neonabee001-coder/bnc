@@ -1,5 +1,19 @@
 # Version History
 
+## v1.4.23
+Date: 2026-06-03
+
+### 변경 내용
+* Binance API 연동 시 PnL 및 reduceOnly 값이 명확하지 않은 청산 내역이 '진입'으로 잘못 기록되던 버그 수정 (positionSide 및 side 대조 방식 추가)
+* 분할 청산(Partial Fills) 발생 시 여러 건으로 나뉘어 로깅되던 현상을 단일 건으로 묶도록 `engine.py` 로직 개선
+
+### 수정 파일
+* core/exchange.py
+* core/engine.py
+
+### 비고
+* pnl_reconciler 실행 및 매매 이력(CSV) 정합성 복원 완료
+
 ## v1.4.21
 Date: 2026-06-03
 
