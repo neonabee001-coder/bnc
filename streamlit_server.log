@@ -32474,7 +32474,226 @@ For `use_container_width=True`, use `width='stretch'`. For `use_container_width=
 `use_container_width` will be removed after 2025-12-31.
 
 For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-e "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 621, in <module>
+[API NetworkError] fetch_positions 네트워크 오류 감지. 1/3. 1.0초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+[API NetworkError] fetch_positions 네트워크 오류 감지. 2/3. 1.5초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+[API NetworkError] fetch_positions 네트워크 오류 감지. 3/3. 2.25초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+포지션 조회 실패: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+청산 감지 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+2026-06-03 14:24:01.246 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+[API NetworkError] fetch_positions 네트워크 오류 감지. 1/3. 1.0초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+[API NetworkError] fetch_positions 네트워크 오류 감지. 2/3. 1.5초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+[API NetworkError] fetch_positions 네트워크 오류 감지. 3/3. 2.25초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+2026-06-03 14:24:17.919 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+포지션 조회 실패: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+청산 감지 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+2026-06-03 14:24:34.137 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+[API NetworkError] fetch_positions 네트워크 오류 감지. 1/3. 1.0초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+[API NetworkError] fetch_positions 네트워크 오류 감지. 2/3. 1.5초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+[API NetworkError] fetch_positions 네트워크 오류 감지. 3/3. 2.25초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+포지션 조회 실패: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+청산 감지 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+2026-06-03 14:24:50.404 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+[API NetworkError] fetch_positions 네트워크 오류 감지. 1/3. 1.0초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+[API NetworkError] fetch_positions 네트워크 오류 감지. 2/3. 1.5초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+2026-06-03 14:25:06.726 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+[API NetworkError] fetch_positions 네트워크 오류 감지. 3/3. 2.25초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+포지션 조회 실패: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+청산 감지 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+2026-06-03 14:25:23.116 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+[API NetworkError] fetch_positions 네트워크 오류 감지. 1/3. 1.0초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+[API NetworkError] fetch_positions 네트워크 오류 감지. 2/3. 1.5초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+[API NetworkError] fetch_positions 네트워크 오류 감지. 3/3. 2.25초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+포지션 조회 실패: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+청산 감지 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+2026-06-03 14:25:39.535 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+[API NetworkError] fetch_positions 네트워크 오류 감지. 1/3. 1.0초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+[API NetworkError] fetch_positions 네트워크 오류 감지. 2/3. 1.5초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+2026-06-03 14:25:55.871 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+[API NetworkError] fetch_positions 네트워크 오류 감지. 3/3. 2.25초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+포지션 조회 실패: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+청산 감지 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+2026-06-03 14:26:12.201 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+[API NetworkError] fetch_positions 네트워크 오류 감지. 1/3. 1.0초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+[API NetworkError] fetch_positions 네트워크 오류 감지. 2/3. 1.5초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+[API NetworkError] fetch_positions 네트워크 오류 감지. 3/3. 2.25초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+포지션 조회 실패: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+청산 감지 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+2026-06-03 14:26:28.577 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-06-03 14:26:45.158 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+[API NetworkError] fetch_positions 네트워크 오류 감지. 1/3. 1.0초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+[API NetworkError] fetch_positions 네트워크 오류 감지. 2/3. 1.5초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+[API NetworkError] fetch_positions 네트워크 오류 감지. 3/3. 2.25초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+포지션 조회 실패: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+청산 감지 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+2026-06-03 14:27:01.872 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+[API NetworkError] fetch_positions 네트워크 오류 감지. 1/3. 1.0초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+[API NetworkError] fetch_positions 네트워크 오류 감지. 2/3. 1.5초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+[API NetworkError] fetch_positions 네트워크 오류 감지. 3/3. 2.25초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+포지션 조회 실패: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+청산 감지 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+2026-06-03 14:27:18.255 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-06-03 14:27:34.619 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+[API NetworkError] fetch_positions 네트워크 오류 감지. 1/3. 1.0초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+[API NetworkError] fetch_positions 네트워크 오류 감지. 2/3. 1.5초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+[API NetworkError] fetch_positions 네트워크 오류 감지. 3/3. 2.25초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+포지션 조회 실패: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+청산 감지 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+2026-06-03 14:27:50.986 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+[API NetworkError] fetch_positions 네트워크 오류 감지. 1/3. 1.0초 대기... 오류: binance {"code":-1021,"msg":"Timestamp for this request was 1000ms ahead of the server's time."}
+al Python error: init_import_site: Failed to import the site module
+Python runtime state: initialized
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 621, in <module>
+    main()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 604, in main
+    known_paths = venv(known_paths)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 522, in venv
+    with open(virtual_conf, encoding='utf-8') as f:
+PermissionError: [Errno 1] Operation not permitted: '/Users/l/Documents/project/8501_bnc/venv/pyvenv.cfg'
+Fatal Python error: init_import_site: Failed to import the site module
+Python runtime state: initialized
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 621, in <module>
+    main()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 604, in main
+    known_paths = venv(known_paths)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 522, in venv
+    with open(virtual_conf, encoding='utf-8') as f:
+PermissionError: [Errno 1] Operation not permitted: '/Users/l/Documents/project/8501_bnc/venv/pyvenv.cfg'
+Fatal Python error: init_import_site: Failed to import the site module
+Python runtime state: initialized
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 621, in <module>
+    main()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 604, in main
+    known_paths = venv(known_paths)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 522, in venv
+    with open(virtual_conf, encoding='utf-8') as f:
+PermissionError: [Errno 1] Operation not permitted: '/Users/l/Documents/project/8501_bnc/venv/pyvenv.cfg'
+Fatal Python error: init_import_site: Failed to import the site module
+Python runtime state: initialized
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 621, in <module>
+    main()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 604, in main
+    known_paths = venv(known_paths)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 522, in venv
+    with open(virtual_conf, encoding='utf-8') as f:
+PermissionError: [Errno 1] Operation not permitted: '/Users/l/Documents/project/8501_bnc/venv/pyvenv.cfg'
+Fatal Python error: init_import_site: Failed to import the site module
+Python runtime state: initialized
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 621, in <module>
+    main()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 604, in main
+    known_paths = venv(known_paths)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 522, in venv
+    with open(virtual_conf, encoding='utf-8') as f:
+PermissionError: [Errno 1] Operation not permitted: '/Users/l/Documents/project/8501_bnc/venv/pyvenv.cfg'
+Fatal Python error: init_import_site: Failed to import the site module
+Python runtime state: initialized
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 621, in <module>
+    main()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 604, in main
+    known_paths = venv(known_paths)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 522, in venv
+    with open(virtual_conf, encoding='utf-8') as f:
+PermissionError: [Errno 1] Operation not permitted: '/Users/l/Documents/project/8501_bnc/venv/pyvenv.cfg'
+Fatal Python error: init_import_site: Failed to import the site module
+Python runtime state: initialized
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 621, in <module>
+    main()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 604, in main
+    known_paths = venv(known_paths)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 522, in venv
+    with open(virtual_conf, encoding='utf-8') as f:
+PermissionError: [Errno 1] Operation not permitted: '/Users/l/Documents/project/8501_bnc/venv/pyvenv.cfg'
+Fatal Python error: init_import_site: Failed to import the site module
+Python runtime state: initialized
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 621, in <module>
+    main()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 604, in main
+    known_paths = venv(known_paths)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 522, in venv
+    with open(virtual_conf, encoding='utf-8') as f:
+PermissionError: [Errno 1] Operation not permitted: '/Users/l/Documents/project/8501_bnc/venv/pyvenv.cfg'
+Fatal Python error: init_import_site: Failed to import the site module
+Python runtime state: initialized
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 621, in <module>
+    main()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 604, in main
+    known_paths = venv(known_paths)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 522, in venv
+    with open(virtual_conf, encoding='utf-8') as f:
+PermissionError: [Errno 1] Operation not permitted: '/Users/l/Documents/project/8501_bnc/venv/pyvenv.cfg'
+Fatal Python error: init_import_site: Failed to import the site module
+Python runtime state: initialized
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 621, in <module>
     main()
   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site.py", line 604, in main
     known_paths = venv(known_paths)

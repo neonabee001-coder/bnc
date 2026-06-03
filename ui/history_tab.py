@@ -192,7 +192,7 @@ def render_history(engine: QuantumEngine):
     temp_history = []
     for x in paired_history:
         if x.get("status", "").startswith("청산"):
-            if abs(float(x.get("profit", 0.0) or 0.0)) > 0.000001:
+            if abs(float(x.get("pnl_usdt", 0.0) or 0.0)) > 0.000001:
                 temp_history.append(x)
         else:
             temp_history.append(x)
