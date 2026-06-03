@@ -188,6 +188,16 @@ def render_history(engine: QuantumEngine):
     if hist_symbol != "전체":
         paired_history = [x for x in paired_history if x["symbol"] == hist_symbol]
 
+    # 대시보드의 주문 건수(0수익 제외)와 동일하게 맞추기 위해 수익/손실이 0인 청산 건 제외
+    temp_history = []
+    for x in paired_history:
+        if x.get("status", "").startswith("청산"):
+            if abs(float(x.get("profit", 0.0) or 0.0)) > 0.000001:
+                temp_history.append(x)
+        else:
+            temp_history.append(x)
+    paired_history = temp_history
+    
     paired_history = [x for x in paired_history if x.get("status", "") in hist_statuses]
 
     # 동일 진입건의 분할 청산은 1행으로 통합 표시
