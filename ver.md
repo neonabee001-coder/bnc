@@ -12,7 +12,21 @@ Date: 2026-06-03
 ### 비고
 * 문법 검사(Syntax Check) 통과
 
-# Version History
+## v1.4.22
+
+Date: 2026-06-03
+
+### 변경 내용
+* 포지션 진입 불가 현상 해소를 위한 조건 필터 유연화
+* Breakout 전략의 ADX(25->20) 및 요구 강도 점수 완화 (100->85)
+* Mean Reversion 역추세 타점 RSI 기준 완화 (35/65 -> 40/60)
+
+### 수정 파일
+* core/config.py
+* core/strategy.py
+* core/trader.py
+
+---
 
 ## v1.4.20
 Date: 2026-06-03

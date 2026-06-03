@@ -467,9 +467,9 @@ class StrategyEngine:
             strategy_name = "Mean Reversion"
             
             # 롱 조건: 저가가 밴드 이탈 후 꼬리 달고 밴드 안으로 종가 형성 (반등) & 과매도
-            cond_mr_long = (low < bb_lower) and (close > bb_lower) and (rsi_val <= 35)
+            cond_mr_long = (low < bb_lower) and (close > bb_lower) and (rsi_val <= 40)
             # 숏 조건: 고가가 밴드 이탈 후 저항 맞고 밴드 안으로 종가 형성 (저항) & 과매수
-            cond_mr_short = (high > bb_upper) and (close < bb_upper) and (rsi_val >= 65)
+            cond_mr_short = (high > bb_upper) and (close < bb_upper) and (rsi_val >= 60)
 
             if cond_mr_long and self.cfg.ALLOW_LONG:
                 return Signal(

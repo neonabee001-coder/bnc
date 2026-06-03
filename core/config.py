@@ -34,11 +34,11 @@ class TradingConfig:
     USE_RSI_FILTER: bool = True
     USE_VOL_FILTER: bool = True
     VOL_MA_PERIOD: int = 20
-    VOL_SURGE_MULT: float = 1.5
+    VOL_SURGE_MULT: float = 1.2
     SHORT_VOL_SURGE_MULT: float = 0.8
     USE_ADX_FILTER: bool = True
     ADX_PERIOD: int = 14
-    REGIME_ADX_THRESHOLD: float = 25.0
+    REGIME_ADX_THRESHOLD: float = 20.0
 
     # ── 손익 설정 ──────────────────────────────────────
     STOP_LOSS_PCT: float = 0.01

@@ -476,7 +476,7 @@ class AutoTrader:
         except Exception as e:
             logger.warning(f"[RISK] MDD 체크 중 예외: {e}")
 
-        required_strength = 90 if sig.strategy_type == "Mean Reversion" else 100
+        required_strength = 90 if sig.strategy_type == "Mean Reversion" else 85
         if sig.strength < required_strength:
             return False, f"신호 강도 부족: {sig.strength}% (필요 강도: {required_strength}%)"
 
