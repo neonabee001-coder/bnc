@@ -1,5 +1,17 @@
 # Version History
 
+## v1.4.32
+Date: 2026-06-03
+
+### 변경 내용
+* GitHub 저장소 변경 (neonabee001-coder/bnc) 및 푸시
+
+### 수정 파일
+* ver.md
+
+### 비고
+* Streamlit 신규 계정/저장소 배포 준비 완료
+
 ## v1.4.31
 Date: 2026-06-03
 
