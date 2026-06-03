@@ -566,14 +566,18 @@ class QuantumEngine:
                         is_ts = "✅" if sym in self._ts_triggered else ""
                         exit_type = self._infer_exit_type(sym, bool(is_ts), local_trades)
                         
+                        # Use the most recent exit_trade for telegram alert and pnl accumulation
+                        latest_exit_trade = None
                         total_pnl = 0.0
+                        latest_pnl_pct_val = 0.0
                         
-                        for et in exit_trades:
-                            if not self._is_trade_logged(et):
-                                cur_pnl = et.get("pnl", 0.0)
-                                total_pnl += cur_pnl
-                                exit_trade = et
+                        for exit_trade in exit_trades:
+                            if not self._is_trade_logged(exit_trade):
+                                pnl = exit_trade.get("pnl", 0.0)
+                                total_pnl += pnl
+                                latest_exit_trade = exit_trade
                                 
+                                # 로컬 거래 내역에서 진입가와 레버리지를 탐색하여 정확한 margin_est 산출
                                 entry_price = None
                                 leverage = self.cfg.LEVERAGE
                                 for local in reversed(local_trades):
@@ -581,24 +585,47 @@ class QuantumEngine:
                                         leverage = local.get("leverage") or leverage
                                         entry_price = local.get("price")
                                         break
-                                self._ts_triggered.discard(sym)
+                                
+                                amount_trade = float(exit_trade.get("amount", 0))
+                                cost_trade = float(exit_trade.get("cost", 0) or 0)
+                                
+                                if entry_price and float(entry_price) > 0 and leverage and cost_trade > 0 and amount_trade > 0:
+                                    exit_price = float(exit_trade.get("price", 0) or 0)
+                                    contract_size = 1.0
+                                    if self.client._markets and sym in self.client._markets:
+                                        contract_size = float(self.client._markets[sym].get('contractSize', 1.0))
+                                    elif exit_price > 0:
+                                        contract_size = cost_trade / (exit_price * amount_trade)
+                                    
+                                    margin_est = (float(entry_price) * amount_trade * contract_size) / float(leverage)
+                                else:
+                                    margin_est = cost_trade / float(leverage) if leverage else 0
+                                
+                                pnl_pct_val = (pnl / margin_est) * 100 if margin_est > 0 else 0.0
+                                latest_pnl_pct_val = pnl_pct_val
 
-                            if not self._is_trade_logged(exit_trade):
                                 csv_log({
                                     "timestamp": exit_trade.get("timestamp", datetime.now(timezone(timedelta(hours=9)))),
                                     "symbol": sym,
                                     "type": "청산",
                                     "side": exit_trade.get("side", ""),
-                                    "price": exit_trade.get("price", 0),
-                                    "amount": amount,
+                                    "price": exit_trade.get("price", 0.0),
+                                    "amount": amount_trade,
                                     "pnl_usdt": pnl,
                                     "pnl_pct": pnl_pct_val,
-                                    "is_ts": is_ts,
                                     "exit_type": exit_type,
+                                    "is_ts": is_ts,
                                     "leverage": leverage,
                                     "order_id": exit_trade.get("order_id", ""),
                                     "trade_id": exit_trade.get("id", ""),
-                                 })
+                                })
+                                
+                        if sym in self._ts_triggered:
+                            self._ts_triggered.discard(sym)
+                            
+                        pnl = total_pnl
+                        exit_trade = latest_exit_trade
+                        pnl_pct_val = latest_pnl_pct_val
                             if self.trader and hasattr(self.trader, "position_exit_profiles"):
                                 self.trader.position_exit_profiles.pop(sym, None)
                     except Exception as e:

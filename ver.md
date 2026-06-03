@@ -1,3 +1,18 @@
+# Version History
+
+## v1.4.20
+Date: 2026-06-03
+
+### 변경 내용
+* 익절/손절 청산 시 로컬 원장(CSV) 누락 방지를 위한 API 1.5초 대기 및 분할 체결 정밀 합산 로직 완벽 이식 (8401_okx와 동일 구조)
+* margin_est 계산 및 분할 체결별 csv_log 개별 기록 후 총합산 로직 적용
+
+### 수정 파일
+* core/engine.py
+
+### 비고
+* 백테스트 완료, PnL 누락 버그 근본 해결
+
 # 🚀 AI QUANTUM - Version History
 
 ## v1.4.20
