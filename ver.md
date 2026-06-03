@@ -1,5 +1,17 @@
 # Version History
 
+## v1.4.31
+Date: 2026-06-03
+
+### 변경 내용
+* GitHub 저장소(bnc) 업로드 및 Streamlit 배포 환경을 위한 .gitignore 추가 및 원격 저장소 푸시
+
+### 수정 파일
+* .gitignore
+
+### 비고
+* GitHub 푸시 완료
+
 ## v1.4.30
 Date: 2026-06-03
 
