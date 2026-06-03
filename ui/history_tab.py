@@ -13,9 +13,11 @@ def render_history(engine: QuantumEngine):
     _st = stats_store.load_stats()
     perf_start_str = _st.get("perf_start_time", "2026-05-27 22:06:00")
     try:
-        since_cutoff = datetime.strptime(perf_start_str, "%Y-%m-%d %H:%M:%S")
+        since_recent = datetime.strptime(perf_start_str, "%Y-%m-%d %H:%M:%S")
     except Exception:
-        since_cutoff = datetime(2026, 5, 27, 22, 6, 0)
+        since_recent = datetime(2026, 5, 27, 22, 6, 0)
+    
+    since_origin = datetime(2026, 5, 27, 22, 6, 0)
 
     # 실제 보유 중인 포지션 세트 추출
     active_positions_set = None
@@ -34,6 +36,19 @@ def render_history(engine: QuantumEngine):
     # 로컬 CSV 이력 로드 및 진입/청산 페어링 (API 미연결 시에도 로컬 이력 항시 조회 허용)
     raw_trades = load_local_trade_history()
     paired_history = aggregate_and_pair_trades(raw_trades, active_positions_set=active_positions_set)
+
+    st.markdown("<div style='margin-bottom: 15px;'>", unsafe_allow_html=True)
+    view_mode = st.radio(
+        "📅 조회 기간 선택",
+        ["최근 초기화 이후 데이터 보기", "5/27 이후 전체 매매 이력 보기"],
+        horizontal=True
+    )
+    st.markdown("</div>", unsafe_allow_html=True)
+
+    if view_mode == "최근 초기화 이후 데이터 보기":
+        since_cutoff = since_recent
+    else:
+        since_cutoff = since_origin
 
     # SINCE 기준 이후 이력만 표시
     paired_history = [
@@ -106,7 +121,7 @@ def render_history(engine: QuantumEngine):
     all_statuses = history_statuses.copy()
     # 디폴트로 노출할 상태는 '보유 중', '청산 완료' 두 가지뿐.
     # 나머지(진입유실, 미기록 등)는 사용자가 직접 선택할 때만 표시한다.
-    preferred_statuses = [s for s in ["보유 중", "청산 완료"] if s in history_statuses]
+    preferred_statuses = [s for s in ["보유 중", "청산 완료", "청산 완료 (진입유실)"] if s in history_statuses]
     default_statuses = preferred_statuses or all_statuses
 
     # 필터 상태 안정화 (렌더마다 위젯 상태 강제 초기화 금지)
