@@ -78,7 +78,7 @@ class TradingConfig:
     BB_PERIOD: int = 20
     BB_STD: float = 2.5
     TTM_KC_MULT: float = 1.5
-    SQUEEZE_LOOKBACK: int = 8
+    SQUEEZE_LOOKBACK: int = 12
     MACD_FAST: int = 12
     MACD_SLOW: int = 26
     MACD_SIGNAL: int = 9
