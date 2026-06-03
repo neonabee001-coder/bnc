@@ -162,7 +162,7 @@ def _build_position_chart_pop(engine: QuantumEngine, p: dict) -> str:
         entry_y = height - pad - ((entry_price - min_p) / span) * (height - pad * 2)
         entry_line += (
             f"<line x1='{pad}' y1='{entry_y:.1f}' x2='{width - pad}' y2='{entry_y:.1f}' "
-            "stroke='rgba(255,204,0,0.4)' stroke-width='1.2' stroke-dasharray='4 4'/>"
+            "stroke='rgba(255,204,0,0.8)' stroke-width='1.2' stroke-dasharray='4 4'/>"
         )
     if entry_x is not None:
         entry_line += (

@@ -63,5 +63,5 @@
     "BT_SLIPPAGE": 0.0003,
     "TELEGRAM_BOT_TOKEN": "",
     "TELEGRAM_CHAT_ID": "",
-    "AUTO_TRADING": false
+    "AUTO_TRADING": true
 }
